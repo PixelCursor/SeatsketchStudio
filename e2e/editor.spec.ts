@@ -53,7 +53,7 @@ test.afterEach(async ({ page }) => {
 
 test('Direct English editor on a German system, with optional persistent themes', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(1);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(1);
   await expect(page.getByTestId('project-name')).toHaveValue('Untitled plan');
   await expect(page.getByRole('radio', { name: 'System', exact: true })).toHaveAttribute('aria-checked', 'true');
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -99,7 +99,7 @@ test('Templates are optional and never replace a non-empty project', async ({ pa
   await page.getByRole('button', { name: 'Templates', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByTestId('template-restaurant').click();
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(2);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(2);
   await page.keyboard.press('Control+Tab');
   await expect(page.getByTestId('project-name')).toHaveValue('Keep this plan');
   expect((await counts(page)).tables).toBeGreaterThan(0);
@@ -118,7 +118,7 @@ test('Drawing immediately and deleting the last plan keep a usable editor', asyn
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.reload();
   await expect(page.getByTestId('canvas-start')).toBeVisible();
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(1);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(1);
 });
 
 test('Web download sits at the bottom left and leads to the ExportHub page', async ({ page }) => {
@@ -139,12 +139,12 @@ test('Tabs survive a reload; deleting needs a confirmation', async ({ page }) =>
   await createPlan(page, 'conference', 'Meeting A');
   await page.getByTestId('new-plan-tab').click();
   await createPlan(page, 'blank', 'Empty');
-  await expect(page.getByRole('tab')).toHaveCount(4);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(2);
   await page.waitForTimeout(650);
   await page.reload();
   await expect(page.getByTestId('welcome-dialog')).toHaveCount(0);
   await expect(page.getByTestId('project-name')).toHaveValue('Empty');
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(2);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(2);
   await page.keyboard.press('Control+Tab');
   await expect(page.getByTestId('project-name')).toHaveValue('Meeting A');
   await page.getByRole('button', { name: 'Delete plan: Empty', exact: true }).click();
@@ -152,9 +152,9 @@ test('Tabs survive a reload; deleting needs a confirmation', async ({ page }) =>
   expect(await state(page, ({ plans }) => plans.getState().plans.length)).toBe(2);
   await page.getByRole('button', { name: 'Delete plan: Empty', exact: true }).click();
   await page.getByRole('button', { name: 'Delete for good', exact: true }).click();
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(1);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(1);
   await page.reload();
-  await expect(page.getByTestId('project-tabs').getByRole('tab')).toHaveCount(1);
+  await expect(page.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(1);
 });
 
 test('Blank plan, place a table and type text without a global delete', async ({ page }) => {

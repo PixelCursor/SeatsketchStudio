@@ -16,12 +16,13 @@ export function ProjectTabs() {
   const [dragOver, setDragOver] = useState<number | null>(null);
   return (
     <nav className="flex h-9 shrink-0 items-end gap-1 overflow-x-auto border-b border-line bg-panel px-2" aria-label={t('tabs.label')} data-testid="project-tabs">
-      <div role="tablist" className="flex h-full min-w-0 items-end gap-1" aria-label={t('tabs.label')}>
+      <div role="list" className="flex h-full min-w-0 items-end gap-1">
         {plans.map((plan, index) => {
           const active = plan.id === activeId;
           return (
             <div
               key={plan.id}
+              role="listitem"
               draggable
               onDragStart={(e) => {
                 e.dataTransfer.setData('application/x-seatsketch-tab', plan.id);
@@ -48,8 +49,7 @@ export function ProjectTabs() {
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-current={active ? 'page' : undefined}
                 data-testid={`plan-tab-${plan.id}`}
                 onClick={() => activatePlan(plan.id)}
                 className="h-full min-w-0 max-w-48 truncate px-3 text-left text-[11.5px] font-medium"

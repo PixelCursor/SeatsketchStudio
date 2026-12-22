@@ -101,7 +101,7 @@ test('Packaged app: sandbox, CSP, areas, file access, exports and restart', asyn
     app = await launch([pathToFileURL(project).href]);
     const reopened = await app.firstWindow();
     await expect(reopened.getByTestId('project-name')).toHaveValue('Production check');
-    await expect(reopened.getByTestId('project-tabs').getByRole('tab')).toHaveCount(2);
+    await expect(reopened.getByTestId('project-tabs').getByRole('listitem')).toHaveCount(2);
     await expect(reopened.getByTestId('welcome-dialog')).toHaveCount(0);
   } finally {
     await app?.close();
