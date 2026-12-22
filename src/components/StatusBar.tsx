@@ -10,9 +10,10 @@ import { selectionBounds } from '../editor/objects/docOps';
 import { toolById } from '../editor/tools/tools';
 import { useT } from '../i18n';
 
-function Item({ children, title }: { children: React.ReactNode; title?: string }) {
+/** Phones keep the counts only: pointer, grid and zoom need a mouse or are shown elsewhere. */
+function Item({ children, title, phone = false }: { children: React.ReactNode; title?: string; phone?: boolean }) {
   return (
-    <span className="flex items-center gap-1.5 whitespace-nowrap" title={title}>
+    <span className={`flex items-center gap-1.5 whitespace-nowrap ${phone ? 'max-md:min-w-0 max-md:truncate' : 'max-md:hidden'}`} title={title}>
       {children}
     </span>
   );
@@ -61,7 +62,7 @@ export function StatusBar() {
         </Item>
       )}
       <span className="ml-auto" />
-      <Item title={t('sb.stats')}>
+      <Item phone title={t('sb.stats')}>
         <span data-testid="stats">
           {t('count.tables', { n: tables })} · {t('count.chairs', { n: chairs })} · {t('sb.seated', { n: seated })}
         </span>

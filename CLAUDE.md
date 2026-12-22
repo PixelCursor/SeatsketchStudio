@@ -105,6 +105,7 @@ downloads. The full procedure is in [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)
   and `editor/projects.ts`. Local autosave is **not** the same as saving to the project file.
 - Areas: `ZoneObject`, `ZoneInspector`, focus id `zone-name`; a new object type must be
   handled completely in inspector, canvas, geometry and export.
+- Phones (below 768 px, `max-md:` classes only, the desktop stays pixel-identical): the inspector is a drawer at the bottom, top and status bar show the essentials. Test: "On a phone …" in `e2e/editor.spec.ts`.
 - Browser and Electron have their own file adapters. The `.seatsketch` file format stays
   versioned and preserves unknown fields; migrations never drop data silently.
 - The production CSP comes from `vite.config.ts`. No `unsafe-eval`, no development bridge

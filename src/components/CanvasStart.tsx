@@ -13,7 +13,7 @@ export function CanvasStart() {
   if (!empty || preview || tool !== 'select') return null;
   const action = 'pointer-events-auto inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[12px] text-muted transition-colors hover:bg-hover hover:text-ink focus-visible:ring-2 focus-visible:ring-accent';
   return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-8 pb-12" data-testid="canvas-start">
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-8 pb-12 max-md:px-4 max-md:pb-4" data-testid="canvas-start">
       <div className="max-w-lg text-center">
         <img src="./logo.png" alt="" width={42} height={42} className="mx-auto mb-4 opacity-80" draggable={false} />
         <h1 className="text-[25px] font-medium tracking-tight text-ink/70">{t('start.title')}</h1>

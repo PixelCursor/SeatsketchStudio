@@ -217,6 +217,8 @@ export const hi: Messages = {
   'type.label': { one: '{n} लेबल', other: '{n} लेबल' },
   'type.dimension': { one: '{n} माप रेखा', other: '{n} माप रेखाएँ' },
 
+  'insp.open': 'पैनल खोलें',
+  'insp.close': 'पैनल बंद करें',
   'insp.properties': 'गुण',
   'insp.guests': 'मेहमान',
   'insp.nothing': 'कुछ भी चुना नहीं गया',

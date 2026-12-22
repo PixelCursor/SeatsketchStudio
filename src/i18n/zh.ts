@@ -217,6 +217,8 @@ export const zh: Messages = {
   'type.label': { one: '{n} 个标注', other: '{n} 个标注' },
   'type.dimension': { one: '{n} 条尺寸线', other: '{n} 条尺寸线' },
 
+  'insp.open': '展开面板',
+  'insp.close': '收起面板',
   'insp.properties': '属性',
   'insp.guests': '宾客',
   'insp.nothing': '未选择任何对象',

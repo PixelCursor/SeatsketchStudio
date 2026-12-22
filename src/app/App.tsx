@@ -12,6 +12,7 @@ import { ExportDialog } from '../components/dialogs/ExportDialog';
 import { SettingsDialog } from '../components/dialogs/SettingsDialog';
 import { CanvasStart } from '../components/CanvasStart';
 import { ConfirmDialog } from '../components/dialogs/MiscDialogs';
+import { cx } from '../components/ui/Button';
 import { useT } from '../i18n';
 import { useAutosave, useBoot, useFileDrop, useKeyboard, useThemeClass, useWarnings, useWindowTitle } from './hooks';
 
@@ -30,9 +31,9 @@ export function App() {
     <div className="flex h-full flex-col bg-app text-ink">
       {!preview && <TopBar />}
       {!preview && <ProjectTabs />}
-      <div className="flex min-h-0 flex-1">
+      <div className="relative flex min-h-0 flex-1">
         {!preview && <ToolBar />}
-        <main className="relative min-w-0 flex-1 bg-canvas" aria-label={t('app.name')}>
+        <main className={cx('relative min-w-0 flex-1 bg-canvas', !preview && 'max-md:mb-11')} aria-label={t('app.name')}>
           <EditorCanvas />
           <CanvasStart />
           {!preview && <ToolHint />}

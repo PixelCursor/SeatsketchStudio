@@ -360,3 +360,25 @@ test('PDF contains floor plan, 3D page and alphabetical guest list', async ({ pa
   expect(data.toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(3);
   expect(data.length).toBeGreaterThan(50_000);
 });
+
+test('On a phone the plan has room and the panel is a drawer', async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true, locale: 'de-DE' })).newPage();
+  await page.goto('/');
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const drawer = async () => (await page.getByTestId('inspector').boundingBox())!.height;
+  expect(await overflow()).toBe(0);
+  expect(await drawer()).toBeLessThan(50);
+  expect((await page.locator('main').boundingBox())!.width).toBeGreaterThan(300);
+
+  await page.getByTestId('open-templates').first().tap();
+  expect(await drawer()).toBeGreaterThan(250);
+  await page.getByTestId('toggle-drawer').tap();
+  expect(await drawer()).toBeLessThan(50);
+
+  await page.getByTestId('tool-table').tap();
+  await page.touchscreen.tap(200, 400);
+  await expect(page.getByTestId('stats')).toContainText('1 ');
+  await page.getByTestId('open-export').tap();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await overflow()).toBe(0);
+});

@@ -20,7 +20,7 @@ export function ToolHint() {
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center px-4">
-      <div className="anim-pop pointer-events-auto flex max-w-full items-center gap-1 rounded-xl border border-line bg-canvas/95 p-1 shadow-float backdrop-blur" data-testid="tool-hint">
+      <div className="anim-pop pointer-events-auto flex max-w-full items-center gap-1 rounded-xl max-md:overflow-x-auto border border-line bg-canvas/95 p-1 shadow-float backdrop-blur" data-testid="tool-hint">
         {tool === 'table' &&
           TABLE_PRESETS.map((p) => (
             <Tooltip key={p.id} label={t(`preset.${p.id}` as MsgKey)}>
@@ -31,7 +31,7 @@ export function ToolHint() {
                 data-testid={`preset-${p.id}`}
                 onClick={() => setPreset(p.id)}
                 className={cx(
-                  'flex h-9 w-9 items-center justify-center rounded-lg transition-colors',
+                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors',
                   preset === p.id ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-hover hover:text-ink',
                 )}
               >

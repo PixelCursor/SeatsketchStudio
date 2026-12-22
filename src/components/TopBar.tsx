@@ -57,7 +57,7 @@ function SaveStatus() {
 }
 
 function Divider() {
-  return <div className="mx-1 h-5 w-px bg-line" />;
+  return <div className="mx-1 h-5 w-px bg-line max-md:hidden" />;
 }
 
 export function TopBar() {
@@ -118,7 +118,7 @@ export function TopBar() {
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 pr-2" data-testid="topbar">
       <img src="./logo.png" alt="" width={26} height={26} className="h-[26px] w-[26px] shrink-0 select-none" draggable={false} />
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3 max-md:hidden">
         <TextField
           value={name}
           onCommit={cmd.renameDocument}
@@ -130,7 +130,8 @@ export function TopBar() {
         <SaveStatus />
       </div>
 
-      <div className="ml-auto flex items-center gap-0.5">
+      {/* phones: only what one needs with a thumb, the rest is in the menu and the drawer */}
+      <div className="ml-auto flex items-center gap-0.5 max-md:min-w-0 max-md:flex-1 max-md:justify-between">
         <IconButton icon={Undo2} label={t('cmd.undo')} shortcut={sc('undo')} disabled={!canUndo} onClick={cmd.undo} data-testid="undo" />
         <IconButton icon={Redo2} label={t('cmd.redo')} shortcut={sc('redo')} disabled={!canRedo} onClick={cmd.redo} data-testid="redo" />
         <Divider />
@@ -147,37 +148,41 @@ export function TopBar() {
         </Tooltip>
         <IconButton icon={Plus} label={t('cmd.zoomIn')} shortcut={sc('zoomIn')} size="sm" onClick={() => cmd.zoomBy(1.25)} />
         <Divider />
-        <IconButton icon={Grid3x3} label={t('top.grid')} shortcut={sc('toggleGrid')} active={settings.showGrid} activeStyle="soft" onClick={() => cmd.toggleSetting('showGrid')} data-testid="toggle-grid" />
-        <MenuButton items={snapMenu}>
-          {(open, toggle) => (
-            <Tooltip label={t('top.snapValue', { value: settings.snap ? SNAP_STEPS.find((s) => Math.abs(s.value - settings.snapStep) < 1e-9)?.label ?? formatLengthShort(settings.snapStep, 'cm') : t('top.snapOff') })}>
-              <button
-                type="button"
-                onClick={toggle}
-                aria-label={t('top.snap')}
-                aria-expanded={open}
-                data-testid="toggle-snap"
-                className={cx(
-                  'flex h-8 items-center gap-0.5 rounded-md px-1.5 transition-colors',
-                  settings.snap ? 'bg-accent-soft text-accent hover:brightness-95' : 'text-muted hover:bg-hover hover:text-ink',
-                )}
-              >
-                <Magnet size={16} strokeWidth={1.75} />
-                <ChevronDown size={12} strokeWidth={2} />
-              </button>
-            </Tooltip>
-          )}
-        </MenuButton>
-        <IconButton icon={RulerDimensionLine} label={t('top.dims')} shortcut={sc('toggleDims')} active={settings.showDimensions} activeStyle="soft" onClick={() => cmd.toggleSetting('showDimensions')} data-testid="toggle-dimensions" />
+        <div className="flex items-center gap-0.5 max-md:hidden">
+          <IconButton icon={Grid3x3} label={t('top.grid')} shortcut={sc('toggleGrid')} active={settings.showGrid} activeStyle="soft" onClick={() => cmd.toggleSetting('showGrid')} data-testid="toggle-grid" />
+          <MenuButton items={snapMenu}>
+            {(open, toggle) => (
+              <Tooltip label={t('top.snapValue', { value: settings.snap ? SNAP_STEPS.find((s) => Math.abs(s.value - settings.snapStep) < 1e-9)?.label ?? formatLengthShort(settings.snapStep, 'cm') : t('top.snapOff') })}>
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-label={t('top.snap')}
+                  aria-expanded={open}
+                  data-testid="toggle-snap"
+                  className={cx(
+                    'flex h-8 items-center gap-0.5 rounded-md px-1.5 transition-colors',
+                    settings.snap ? 'bg-accent-soft text-accent hover:brightness-95' : 'text-muted hover:bg-hover hover:text-ink',
+                  )}
+                >
+                  <Magnet size={16} strokeWidth={1.75} />
+                  <ChevronDown size={12} strokeWidth={2} />
+                </button>
+              </Tooltip>
+            )}
+          </MenuButton>
+          <IconButton icon={RulerDimensionLine} label={t('top.dims')} shortcut={sc('toggleDims')} active={settings.showDimensions} activeStyle="soft" onClick={() => cmd.toggleSetting('showDimensions')} data-testid="toggle-dimensions" />
+        </div>
         <Divider />
         <Button variant="secondary" icon={Users} onClick={() => ui().openDialog('distribute')} data-testid="open-distribute" className="mr-1">
-          {t('top.distribute')}
+          <span className="max-md:sr-only">{t('top.distribute')}</span>
         </Button>
         <IconButton icon={Eye} label={t('cmd.preview')} shortcut={sc('preview')} onClick={() => ui().setPreview(true)} data-testid="preview" />
         <Button variant="primary" icon={Download} onClick={() => ui().openExport()} data-testid="open-export" className="mx-1">
-          {t('top.export')}
+          <span className="max-md:sr-only">{t('top.export')}</span>
         </Button>
-        <IconButton icon={Settings} label={t('cmd.settings')} shortcut={sc('settings')} onClick={() => ui().openSettings('general')} data-testid="open-settings" />
+        <span className="contents max-md:hidden">
+          <IconButton icon={Settings} label={t('cmd.settings')} shortcut={sc('settings')} onClick={() => ui().openSettings('general')} data-testid="open-settings" />
+        </span>
         <MenuButton items={fileMenu} align="end">
           {(open, toggle) => <IconButton icon={Ellipsis} label={t('top.menu')} active={open} activeStyle="soft" onClick={toggle} data-testid="menu" />}
         </MenuButton>

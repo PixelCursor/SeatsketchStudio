@@ -217,6 +217,8 @@ export const en: Messages = {
   'type.label': { one: '{n} label', other: '{n} labels' },
   'type.dimension': { one: '{n} dimension', other: '{n} dimensions' },
 
+  'insp.open': 'Open panel',
+  'insp.close': 'Close panel',
   'insp.properties': 'Properties',
   'insp.guests': 'Guests',
   'insp.nothing': 'Nothing selected',

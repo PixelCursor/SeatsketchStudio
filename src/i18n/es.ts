@@ -217,6 +217,8 @@ export const es: Messages = {
   'type.label': { one: '{n} rótulo', other: '{n} rótulos' },
   'type.dimension': { one: '{n} cota', other: '{n} cotas' },
 
+  'insp.open': 'Abrir panel',
+  'insp.close': 'Cerrar panel',
   'insp.properties': 'Propiedades',
   'insp.guests': 'Invitados',
   'insp.nothing': 'Nada seleccionado',

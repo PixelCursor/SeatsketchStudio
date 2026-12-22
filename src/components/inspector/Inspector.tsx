@@ -1,9 +1,11 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useEditor } from '../../state/editorStore';
 import { useUi } from '../../state/uiStore';
 import { useT } from '../../i18n';
 import { findObject } from '../../state/lookup';
 import type { SceneObject } from '../../types/document';
-import { cx } from '../ui/Button';
+import { IconButton, cx } from '../ui/Button';
 import { TableInspector } from './TableInspector';
 import { ChairInspector } from './ChairInspector';
 import { MultiInspector } from './MultiInspector';
@@ -49,7 +51,7 @@ function SingleInspector({ o }: { o: SceneObject }) {
   return unhandled;
 }
 
-/** Right sidebar: properties of the selection or the guest list. */
+/** Right sidebar: properties of the selection or the guest list. On phones a drawer at the bottom that opens over the plan. */
 export function Inspector() {
   const t = useT();
   const panel = useUi((s) => s.panel);
@@ -59,6 +61,12 @@ export function Inspector() {
   const selection = useEditor((s) => s.selection);
   const objects = selection.map((id) => findObject(doc, id)).filter((o): o is SceneObject => !!o);
   const guests = doc.guests.length;
+  const [opened, setOpened] = useState(false);
+  const open = opened || templatesOpen;
+  const toggleDrawer = () => {
+    if (open) useUi.getState().setTemplatesOpen(false);
+    setOpened(!open);
+  };
 
   const tab = (id: 'inspect' | 'guests', label: string, count?: number) => (
     <button
@@ -66,7 +74,10 @@ export function Inspector() {
       role="tab"
       aria-selected={panel === id}
       data-testid={`tab-${id}`}
-      onClick={() => setPanel(id)}
+      onClick={() => {
+        setPanel(id);
+        setOpened(true);
+      }}
       className={cx(
         'relative flex h-10 items-center gap-1.5 px-1 text-[12.5px] font-medium transition-colors',
         panel === id ? 'text-ink' : 'text-muted hover:text-ink',
@@ -79,10 +90,19 @@ export function Inspector() {
   );
 
   return (
-    <aside className="flex w-[316px] shrink-0 flex-col border-l border-line bg-panel" aria-label={t('insp.properties')} data-testid="inspector">
+    <aside
+      className={cx(
+        'flex w-[316px] shrink-0 flex-col border-l border-line bg-panel',
+        'max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:w-auto max-md:overflow-hidden max-md:border-l-0 max-md:border-t',
+        open ? 'max-md:h-[62%] max-md:shadow-float' : 'max-md:h-11',
+      )}
+      aria-label={t('insp.properties')} data-testid="inspector">
       <div role="tablist" className="flex shrink-0 gap-4 border-b border-line px-4">
         {tab('inspect', t('insp.properties'))}
         {tab('guests', t('insp.guests'), guests)}
+        <div className="ml-auto flex items-center md:hidden">
+          <IconButton icon={open ? ChevronDown : ChevronUp} label={t(open ? 'insp.close' : 'insp.open')} onClick={toggleDrawer} data-testid="toggle-drawer" />
+        </div>
       </div>
       {panel === 'guests' ? (
         <GuestPanel />

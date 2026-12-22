@@ -232,6 +232,8 @@ export const de = {
   'type.dimension': { one: '{n} Maßlinie', other: '{n} Maßlinien' },
 
   // Inspector allgemein
+  'insp.open': 'Leiste aufklappen',
+  'insp.close': 'Leiste zuklappen',
   'insp.properties': 'Eigenschaften',
   'insp.guests': 'Gäste',
   'insp.nothing': 'Nichts ausgewählt',
