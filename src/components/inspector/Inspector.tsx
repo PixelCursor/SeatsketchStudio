@@ -97,9 +97,11 @@ export function Inspector() {
         open ? 'max-md:h-[62%] max-md:shadow-float' : 'max-md:h-11',
       )}
       aria-label={t('insp.properties')} data-testid="inspector">
-      <div role="tablist" className="flex shrink-0 gap-4 border-b border-line px-4">
-        {tab('inspect', t('insp.properties'))}
-        {tab('guests', t('insp.guests'), guests)}
+      <div className="flex shrink-0 border-b border-line px-4">
+        <div role="tablist" className="flex gap-4">
+          {tab('inspect', t('insp.properties'))}
+          {tab('guests', t('insp.guests'), guests)}
+        </div>
         <div className="ml-auto flex items-center md:hidden">
           <IconButton icon={open ? ChevronDown : ChevronUp} label={t(open ? 'insp.close' : 'insp.open')} onClick={toggleDrawer} data-testid="toggle-drawer" />
         </div>
