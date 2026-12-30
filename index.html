@@ -20,9 +20,29 @@
     <meta name="twitter:image" content="https://seatsketch.pixel-cursor.com/og-image.png" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <title>Seatsketch Studio</title>
+    <style>
+      /* In the HTML for crawlers and readers without JavaScript; the app replaces it at start.
+         It waits a moment before it shows, so a normal load never flashes it. */
+      .boot-intro { max-width: 34rem; margin: 0; padding: 1.5rem; font-size: 0.875rem; line-height: 1.6; max-height: 100%; box-sizing: border-box; overflow: auto; color: var(--muted); animation: boot-intro-in 0s 1.5s both !important; }
+      .boot-intro h1 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+      .boot-intro p { margin: 0 0 0.75rem; }
+      .boot-intro ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+      .boot-intro a { color: inherit; text-decoration: underline; }
+      @keyframes boot-intro-in { from { visibility: hidden; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot-intro">
+        <h1>Seatsketch Studio</h1>
+        <p>Sketch a room, draw tables, arrange chairs and seat your guests, for a wedding, a party, a classroom or any other gathering. Export the plan to PDF, PNG, SVG or CSV.</p>
+        <p>Your plans stay on your device, with no account, backend or telemetry.</p>
+        <ul>
+          <li><a href="https://exporthub.pixel-cursor.com/download/seatsketch" target="_blank" rel="noopener noreferrer">Windows &amp; Linux downloads</a></li>
+          <li><a href="https://pixel-cursor.com" target="_blank" rel="noopener noreferrer">PixelCursor</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
